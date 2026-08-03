@@ -27,12 +27,9 @@
   filter: drop-shadow(0 0 18px rgba(233, 69, 96, 0.35));
 }
 
-.gauge-arc {
-  transition: d 0.25s ease-out;
-}
-
+.gauge-arc,
 .needle {
-  transition: transform 0.25s ease-out;
+  transition: none;
 }
 
 .gauge-value {
