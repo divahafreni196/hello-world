@@ -1,4 +1,5 @@
 .container {
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -8,6 +9,54 @@
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   background-size: 300% 300%;
   animation: gradientShift 8s ease infinite;
+}
+
+.gauge {
+  position: absolute;
+  right: 5vw;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: fadeInUp 1s ease forwards;
+}
+
+.gauge svg {
+  filter: drop-shadow(0 0 18px rgba(233, 69, 96, 0.35));
+}
+
+.gauge-arc {
+  transition: d 0.25s ease-out;
+}
+
+.needle {
+  transition: transform 0.25s ease-out;
+}
+
+.gauge-value {
+  fill: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.gauge-value tspan {
+  fill: #ff6b6b;
+  font-size: 16px;
+}
+
+.gauge-label {
+  color: #9aa5b1;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1100px) {
+  .gauge {
+    display: none;
+  }
 }
 
 .title {
